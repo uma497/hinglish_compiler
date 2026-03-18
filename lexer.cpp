@@ -1,21 +1,23 @@
 #include <iostream>
-#include <fstream>    // needed to open and read files
+#include <fstream>
 #include <string>
-#include <vector>     // to store list of tokens
-#include <cctype>     // gives us isdigit(), isalpha()
-#include "token.h"    // our Token struct and TokenType enum
+#include <vector>
+#include <cctype>
+#include "token.h"
 
 using namespace std;
-vector<Token> tokens;  // this is our output — a list of tokens
+
+vector<Token> tokens;
+
 void tokenize(const string& filename) {
-    ifstream file(filename);  // open the file
+    ifstream file(filename);
     if (!file) {
         cerr << "Error: cannot open " << filename << "\n";
-        exit(1);  // stop everything if file not found
+        exit(1);
     }
-    string word;
 
-    while (file >> word) {   // read one word at a time, stops at spaces
+    string word;
+    while (file >> word) {
         Token token;
 
         if (word == "maan_lo" || word == "dikhao") {
@@ -24,19 +26,17 @@ void tokenize(const string& filename) {
         else if (word == "=") {
             token = {ASSIGN, word};
         }
-        else if (isdigit(word[0])) {   // if first character is a digit
+        else if (isdigit(word[0])) {
             token = {NUMBER, word};
         }
         else {
-            token = {IDENTIFIER, word};  // must be a variable name
+            token = {IDENTIFIER, word};
         }
 
-        // DEBUG: print what we found
         cout << "[LEX] " << token.value << "\n";
-
-        tokens.push_back(token);  // add to our list — AFTER classifying
+        tokens.push_back(token);
     }
-     // Mark end of file
+
     tokens.push_back({END, ""});
     cout << "[LEX] END\n";
 }
